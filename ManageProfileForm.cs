@@ -45,6 +45,216 @@ namespace Library_Final
 
         }
 
+        // 💾 BACKUP DATABASE METHOD
+        private void BackupDatabase()
+        {
+            try
+            {
+                using (FolderBrowserDialog folderDialog = new FolderBrowserDialog())
+                {
+                    folderDialog.Description = "Select folder to save backup";
+
+                    if (folderDialog.ShowDialog() == DialogResult.OK)
+                    {
+                        string backupFolder = folderDialog.SelectedPath;
+                        string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                        string backupFileName = $"LibraryDB_Backup_{timestamp}.bak";
+                        string backupPath = Path.Combine(backupFolder, backupFileName);
+
+                        string backupQuery = $@"
+                    BACKUP DATABASE [LibraryDB] 
+                    TO DISK = '{backupPath}' 
+                    WITH FORMAT, 
+                    MEDIANAME = 'LibraryDBBackup',
+                    NAME = 'Full Backup of LibraryDB';";
+
+                        using (SqlConnection conn = new SqlConnection(connectionString))
+                        using (SqlCommand cmd = new SqlCommand(backupQuery, conn))
+                        {
+                            conn.Open();
+
+                            // Show progress message
+                            Cursor = Cursors.WaitCursor;
+
+                            cmd.ExecuteNonQuery();
+
+                            Cursor = Cursors.Default;
+
+                            MessageBox.Show(
+                                $"Database backup completed successfully!\n\nBackup saved to:\n{backupPath}",
+                                "Backup Success",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information
+                            );
+
+                            // Log the backup activity
+                            LogActivity("Database Backup", $"Backup created: {backupFileName}");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Cursor = Cursors.Default;
+                MessageBox.Show(
+                    $"Error creating backup:\n\n{ex.Message}",
+                    "Backup Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+        // 🔄 RESTORE DATABASE METHOD
+        // 🔄 RESTORE DATABASE METHOD - FIXED VERSION
+        private void RestoreDatabase()
+        {
+            try
+            {
+                // Confirmation dialog
+                DialogResult result = MessageBox.Show(
+                    "WARNING: Restoring the database will replace ALL current data with the backup data.\n\n" +
+                    "The application will close after restore. You'll need to restart it.\n\n" +
+                    "Are you sure you want to continue?",
+                    "Confirm Restore",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                using (OpenFileDialog openDialog = new OpenFileDialog())
+                {
+                    openDialog.Filter = "Backup Files (*.bak)|*.bak|All Files (*.*)|*.*";
+                    openDialog.Title = "Select Backup File to Restore";
+
+                    if (openDialog.ShowDialog() == DialogResult.OK)
+                    {
+                        string backupPath = openDialog.FileName;
+
+                        // IMPORTANT: Connect to MASTER database, not LibraryDB
+                        string masterConnectionString =
+                            "Data Source=(LocalDB)\\MSSQLLocalDB;Initial Catalog=master;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;";
+
+                        Cursor = Cursors.WaitCursor;
+
+                        using (SqlConnection conn = new SqlConnection(masterConnectionString))
+                        {
+                            conn.Open();
+
+                            try
+                            {
+                                // Step 1: Close all connections to LibraryDB
+                                string killConnectionsQuery = @"
+                            ALTER DATABASE [LibraryDB] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;";
+
+                                using (SqlCommand cmd = new SqlCommand(killConnectionsQuery, conn))
+                                {
+                                    cmd.ExecuteNonQuery();
+                                }
+
+                                // Step 2: Restore database
+                                string restoreQuery = $@"
+                            RESTORE DATABASE [LibraryDB] 
+                            FROM DISK = '{backupPath}' 
+                            WITH REPLACE;";
+
+                                using (SqlCommand cmd = new SqlCommand(restoreQuery, conn))
+                                {
+                                    cmd.CommandTimeout = 300; // 5 minutes timeout
+                                    cmd.ExecuteNonQuery();
+                                }
+
+                                // Step 3: Set back to multi user
+                                string setMultiUserQuery = @"
+                            ALTER DATABASE [LibraryDB] SET MULTI_USER;";
+
+                                using (SqlCommand cmd = new SqlCommand(setMultiUserQuery, conn))
+                                {
+                                    cmd.ExecuteNonQuery();
+                                }
+
+                                Cursor = Cursors.Default;
+
+                                MessageBox.Show(
+                                    "Database restored successfully!\n\nThe application will now close. Please restart it.",
+                                    "Restore Success",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information
+                                );
+
+                                // Log the restore activity (optional)
+                                try
+                                {
+                                    LogActivity("Database Restore", $"Database restored from: {Path.GetFileName(backupPath)}");
+                                }
+                                catch { }
+
+                                // Close the entire application
+                                Application.Exit();
+                            }
+                            catch (Exception ex)
+                            {
+                                // Make sure database is set back to multi-user even if restore fails
+                                try
+                                {
+                                    string setMultiUserQuery = @"
+                                ALTER DATABASE [LibraryDB] SET MULTI_USER;";
+
+                                    using (SqlCommand cmd = new SqlCommand(setMultiUserQuery, conn))
+                                    {
+                                        cmd.ExecuteNonQuery();
+                                    }
+                                }
+                                catch { }
+
+                                throw;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Cursor = Cursors.Default;
+                MessageBox.Show(
+                    $"Error restoring database:\n\n{ex.Message}",
+                    "Restore Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+        // 📝 LOG ACTIVITY METHOD (Optional - logs backup/restore actions)
+        private void LogActivity(string action, string details)
+        {
+            try
+            {
+                string logQuery = @"
+            INSERT INTO ActivityLogs (EmployeeID, Action, Details, Timestamp)
+            VALUES (@EmployeeID, @Action, @Details, GETDATE())";
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlCommand cmd = new SqlCommand(logQuery, conn))
+                {
+                    cmd.Parameters.AddWithValue("@EmployeeID", currentEmployeeID);
+                    cmd.Parameters.AddWithValue("@Action", action);
+                    cmd.Parameters.AddWithValue("@Details", details);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch
+            {
+                // If ActivityLogs table doesn't exist, silently fail
+                // You can remove this method if you don't have an ActivityLogs table
+            }
+        }
+
+
         // 🧾 Load employee data into form fields
         private void LoadEmployeeData()
         {
@@ -371,6 +581,16 @@ namespace Library_Final
             {
                 form1.UpdateLabel(comboBox1.SelectedItem?.ToString());
             }
+        }
+
+        private void btnBackup_Click(object sender, EventArgs e)
+        {
+            BackupDatabase();
+        }
+
+        private void btnRestore_Click(object sender, EventArgs e)
+        {
+            RestoreDatabase();
         }
     }
 }

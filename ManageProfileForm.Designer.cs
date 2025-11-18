@@ -56,6 +56,10 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ManageProfileForm));
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges29 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges30 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges31 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             picProfile = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             btnChangeImage = new Guna.UI2.WinForms.Guna2Button();
             txtFirstName = new Guna.UI2.WinForms.Guna2TextBox();
@@ -89,6 +93,8 @@
             arthanButton1 = new LibraryCGC.Components.ArthanButton();
             label8 = new Label();
             arthanPanel1 = new LibraryCGC.Components.ArthanPanel();
+            btnRestore = new Guna.UI2.WinForms.Guna2Button();
+            btnBackup = new Guna.UI2.WinForms.Guna2Button();
             arthanPanel2 = new LibraryCGC.Components.ArthanPanel();
             arthanButton3 = new LibraryCGC.Components.ArthanButton();
             label13 = new Label();
@@ -700,6 +706,8 @@
             arthanPanel1.BackColor = Color.Transparent;
             arthanPanel1.BottomLeftRadius = 15;
             arthanPanel1.BottomRightRadius = 15;
+            arthanPanel1.Controls.Add(btnRestore);
+            arthanPanel1.Controls.Add(btnBackup);
             arthanPanel1.Controls.Add(arthanPanel2);
             arthanPanel1.Controls.Add(btnCancel);
             arthanPanel1.Controls.Add(arthanButton3);
@@ -728,6 +736,44 @@
             arthanPanel1.TopLeftRadius = 15;
             arthanPanel1.TopRightRadius = 15;
             arthanPanel1.UseIndividualCorners = false;
+            // 
+            // btnRestore
+            // 
+            btnRestore.BorderRadius = 10;
+            btnRestore.CustomizableEdges = customizableEdges28;
+            btnRestore.DisabledState.BorderColor = Color.DarkGray;
+            btnRestore.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnRestore.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnRestore.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnRestore.FillColor = Color.FromArgb(0, 192, 0);
+            btnRestore.Font = new Font("Segoe UI", 9F);
+            btnRestore.ForeColor = Color.White;
+            btnRestore.Location = new Point(11, 763);
+            btnRestore.Name = "btnRestore";
+            btnRestore.ShadowDecoration.CustomizableEdges = customizableEdges29;
+            btnRestore.Size = new Size(134, 56);
+            btnRestore.TabIndex = 67;
+            btnRestore.Text = "Restore";
+            btnRestore.Click += btnRestore_Click;
+            // 
+            // btnBackup
+            // 
+            btnBackup.BorderRadius = 10;
+            btnBackup.CustomizableEdges = customizableEdges30;
+            btnBackup.DisabledState.BorderColor = Color.DarkGray;
+            btnBackup.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnBackup.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnBackup.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnBackup.FillColor = Color.Red;
+            btnBackup.Font = new Font("Segoe UI", 9F);
+            btnBackup.ForeColor = Color.White;
+            btnBackup.Location = new Point(11, 684);
+            btnBackup.Name = "btnBackup";
+            btnBackup.ShadowDecoration.CustomizableEdges = customizableEdges31;
+            btnBackup.Size = new Size(134, 56);
+            btnBackup.TabIndex = 68;
+            btnBackup.Text = "Backup";
+            btnBackup.Click += btnBackup_Click;
             // 
             // arthanPanel2
             // 
@@ -849,5 +895,7 @@
         private Label label13;
         private Label label8;
         private Guna.UI2.WinForms.Guna2ComboBox comboBox1;
+        private Guna.UI2.WinForms.Guna2Button btnRestore;
+        private Guna.UI2.WinForms.Guna2Button btnBackup;
     }
 }
