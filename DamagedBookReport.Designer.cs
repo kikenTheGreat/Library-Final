@@ -65,6 +65,8 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges32 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges33 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges34 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges35 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges36 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             label25 = new Label();
             label1 = new Label();
             sda = new Label();
@@ -101,6 +103,7 @@
             arthanPanel1 = new LibraryCGC.Components.ArthanPanel();
             arthanButton2 = new LibraryCGC.Components.ArthanButton();
             panel1 = new Panel();
+            guna2Button2 = new Guna.UI2.WinForms.Guna2Button();
             ((System.ComponentModel.ISupportInitialize)dgvDamageReports).BeginInit();
             arthanPanel3.SuspendLayout();
             arthanPanel1.SuspendLayout();
@@ -607,6 +610,7 @@
             cmbReturnBookCondition.CustomizableEdges = customizableEdges29;
             cmbReturnBookCondition.DrawMode = DrawMode.OwnerDrawFixed;
             cmbReturnBookCondition.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbReturnBookCondition.Enabled = false;
             cmbReturnBookCondition.FocusedColor = Color.FromArgb(94, 148, 255);
             cmbReturnBookCondition.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
             cmbReturnBookCondition.Font = new Font("Segoe UI", 10F);
@@ -793,11 +797,32 @@
             panel1.Size = new Size(1452, 753);
             panel1.TabIndex = 77;
             // 
+            // guna2Button2
+            // 
+            guna2Button2.BorderRadius = 18;
+            guna2Button2.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
+            guna2Button2.CustomizableEdges = customizableEdges35;
+            guna2Button2.DisabledState.BorderColor = Color.DarkGray;
+            guna2Button2.DisabledState.CustomBorderColor = Color.DarkGray;
+            guna2Button2.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            guna2Button2.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            guna2Button2.FillColor = Color.Orange;
+            guna2Button2.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            guna2Button2.ForeColor = Color.Black;
+            guna2Button2.Location = new Point(1072, 53);
+            guna2Button2.Name = "guna2Button2";
+            guna2Button2.ShadowDecoration.CustomizableEdges = customizableEdges36;
+            guna2Button2.Size = new Size(157, 63);
+            guna2Button2.TabIndex = 64;
+            guna2Button2.Text = "Validate Reciept";
+            guna2Button2.Click += guna2Button2_Click;
+            // 
             // DamagedBookReport
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1902, 1033);
+            Controls.Add(guna2Button2);
             Controls.Add(txtReportedBy);
             Controls.Add(panel1);
             Controls.Add(guna2ComboBox1);
@@ -880,5 +905,6 @@
         private LibraryCGC.Components.ArthanPanel arthanPanel1;
         private LibraryCGC.Components.ArthanButton arthanButton2;
         private Panel panel1;
+        private Guna.UI2.WinForms.Guna2Button guna2Button2;
     }
 }

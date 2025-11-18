@@ -98,6 +98,40 @@ namespace LibraryCGC
         {
             Department.Items.AddRange(new string[] { "Accounting", "Registrar", "Admin", "Academic Department" });
 
+            SectionSY.Items.AddRange(new string[]
+            {
+            // HUMSS
+            "HUMSS-101A", "HUMSS-101B", "HUMSS-101C","",
+            "STEM-101A", "STEM-101B", "STEM-101C","",
+               "ICT-101A", "ICT-101B", "ICT-101C","",
+                   "ABM-101A", "ABM-101B", "ABM-101C","",
+                             "GAS-101A", "GAS-101B", "GAS-101C","",
+                                   "HE-101A", "HE-101B", "HE-101C","",
+
+
+            "HUMSS-201A", "HUMSS-201B", "HUMSS-201C","",
+
+            // STEM
+     
+            "STEM-201A", "STEM-201B", "STEM-201C","",
+
+            // ICT
+         
+            "ICT-201A", "ICT-201B", "ICT-201C","",
+
+            // ABM
+        
+            "ABM-201A", "ABM-201B", "ABM-201C","",
+
+            // GAS
+  
+            "GAS-201A", "GAS-201B", "GAS-201C","",
+
+            // HE
+      
+            "HE-201A", "HE-201B", "HE-201C",""
+            });
+
 
 
             heheName.Focus();
@@ -2041,7 +2075,7 @@ namespace LibraryCGC
             Department.Enabled = enabled;
             heheName.ReadOnly = !enabled;
             Email.ReadOnly = !enabled;
-            SectionSY.ReadOnly = !enabled;
+            SectionSY.Enabled = enabled;
             StudentNumber.ReadOnly = !enabled;
 
 
@@ -2141,6 +2175,11 @@ WHERE ClientID = @ClientID";
         }
 
         private void guna2TextBox1_TextChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Department_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }

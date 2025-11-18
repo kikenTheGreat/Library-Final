@@ -23,7 +23,7 @@ namespace Library_Final
         public string PreISBN { get; set; }
         public string PreBookTitle { get; set; }
         public string PreReturnCondition { get; set; } // ✅ ADD THIS LINE
- 
+
 
 
 
@@ -515,7 +515,7 @@ WHERE BookID = @BookID AND ClientID = @ClientID";
                 currentY += 20;
 
                 // Create paragraph text
-                string bookInfo = $"The book titled \"{txtBookTitle.Text.Trim()}\" with ISBN {txtISBN.Text.Trim()} " +
+                string bookInfo = $"The book titled \"{txtBookTitle.Text.Trim()}\" with accession number {txtISBN.Text.Trim()} " +
                                  $"has been reported as damaged. This book was originally issued in {cmbBookCondition.Text.Trim()} condition " +
                                  $"and was returned in {cmbReturnBookCondition.Text.Trim()} condition.";
 
@@ -631,7 +631,7 @@ WHERE BookID = @BookID AND ClientID = @ClientID";
 
         // ✅ Load all damage reports into DataGridView
         // ✅ Load all damage reports into DataGridView
-        private void LoadDamageReports()
+        public void LoadDamageReports()
         {
             try
             {
@@ -772,7 +772,7 @@ WHERE BookID = @BookID AND ClientID = @ClientID";
 
 
 
-  
+
         }
 
 
@@ -1270,6 +1270,24 @@ WHERE BookID = @BookID AND ClientID = @ClientID";
                                 MessageBoxButtons.OK,
                                 MessageBoxIcon.Error);
             }
+        }
+
+        private void guna2Button2_Click(object sender, EventArgs e)
+        {
+            foreach (Form openForm in Application.OpenForms)
+            {
+                if (openForm is Reciept)
+                {
+                    openForm.Show();
+                    this.Hide();
+                    return;
+                }
+            }
+
+            // If not open, create it
+            Reciept form1 = new Reciept();
+            form1.Show();
+            this.Hide();
         }
     }
 }

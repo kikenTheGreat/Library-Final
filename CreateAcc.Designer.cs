@@ -72,8 +72,6 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges42 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges43 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges44 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             arthanPanel4 = new LibraryCGC.Components.ArthanPanel();
             arthanButton2 = new LibraryCGC.Components.ArthanButton();
             pictureBox1 = new PictureBox();
@@ -84,7 +82,6 @@
             btnEndSem = new Guna.UI2.WinForms.Guna2Button();
             btnStartSem = new Guna.UI2.WinForms.Guna2Button();
             Role = new Guna.UI2.WinForms.Guna2ComboBox();
-            SectionSY = new Guna.UI2.WinForms.Guna2TextBox();
             arthanButton5 = new LibraryCGC.Components.ArthanButton();
             label15 = new Label();
             Email = new Guna.UI2.WinForms.Guna2TextBox();
@@ -135,6 +132,7 @@
             guna2TabControl1 = new Guna.UI2.WinForms.Guna2TabControl();
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
+            SectionSY = new ComboBox();
             arthanPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             arthanPanel1.SuspendLayout();
@@ -235,12 +233,12 @@
             arthanPanel1.BorderStyle = BorderStyle.FixedSingle;
             arthanPanel1.BottomLeftRadius = 0;
             arthanPanel1.BottomRightRadius = 0;
+            arthanPanel1.Controls.Add(SectionSY);
             arthanPanel1.Controls.Add(Department);
             arthanPanel1.Controls.Add(EmployeeID);
             arthanPanel1.Controls.Add(btnEndSem);
             arthanPanel1.Controls.Add(btnStartSem);
             arthanPanel1.Controls.Add(Role);
-            arthanPanel1.Controls.Add(SectionSY);
             arthanPanel1.Controls.Add(arthanButton5);
             arthanPanel1.Controls.Add(label15);
             arthanPanel1.Controls.Add(Email);
@@ -276,10 +274,11 @@
             // Department
             // 
             Department.FormattingEnabled = true;
-            Department.Location = new Point(572, 145);
+            Department.Location = new Point(561, 145);
             Department.Name = "Department";
-            Department.Size = new Size(293, 28);
+            Department.Size = new Size(304, 28);
             Department.TabIndex = 70;
+            Department.SelectedIndexChanged += Department_SelectedIndexChanged;
             // 
             // EmployeeID
             // 
@@ -364,30 +363,6 @@
             Role.SelectedIndexChanged += Role_SelectedIndexChanged;
             Role.TabIndexChanged += Role_TabIndexChanged;
             // 
-            // SectionSY
-            // 
-            SectionSY.BorderColor = Color.FromArgb(224, 224, 224);
-            SectionSY.BorderRadius = 4;
-            SectionSY.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
-            SectionSY.BorderThickness = 2;
-            SectionSY.CustomizableEdges = customizableEdges9;
-            SectionSY.DefaultText = "";
-            SectionSY.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
-            SectionSY.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
-            SectionSY.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
-            SectionSY.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
-            SectionSY.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            SectionSY.Font = new Font("Segoe UI", 9F);
-            SectionSY.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            SectionSY.Location = new Point(1017, 134);
-            SectionSY.Margin = new Padding(3, 5, 3, 5);
-            SectionSY.Name = "SectionSY";
-            SectionSY.PlaceholderText = "";
-            SectionSY.SelectedText = "";
-            SectionSY.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            SectionSY.Size = new Size(230, 37);
-            SectionSY.TabIndex = 50;
-            // 
             // arthanButton5
             // 
             arthanButton5.BackColor = Color.Transparent;
@@ -440,7 +415,7 @@
             Email.BorderRadius = 4;
             Email.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             Email.BorderThickness = 2;
-            Email.CustomizableEdges = customizableEdges11;
+            Email.CustomizableEdges = customizableEdges9;
             Email.DefaultText = "";
             Email.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             Email.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -454,7 +429,7 @@
             Email.Name = "Email";
             Email.PlaceholderText = "";
             Email.SelectedText = "";
-            Email.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            Email.ShadowDecoration.CustomizableEdges = customizableEdges10;
             Email.Size = new Size(230, 37);
             Email.TabIndex = 49;
             Email.TextChanged += Email_TextChanged;
@@ -475,7 +450,7 @@
             heheName.BorderRadius = 4;
             heheName.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             heheName.BorderThickness = 2;
-            heheName.CustomizableEdges = customizableEdges13;
+            heheName.CustomizableEdges = customizableEdges11;
             heheName.DefaultText = "";
             heheName.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             heheName.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -489,7 +464,7 @@
             heheName.Name = "heheName";
             heheName.PlaceholderText = "";
             heheName.SelectedText = "";
-            heheName.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            heheName.ShadowDecoration.CustomizableEdges = customizableEdges12;
             heheName.Size = new Size(304, 37);
             heheName.TabIndex = 48;
             // 
@@ -499,7 +474,7 @@
             StudentNumber.BorderRadius = 4;
             StudentNumber.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             StudentNumber.BorderThickness = 2;
-            StudentNumber.CustomizableEdges = customizableEdges15;
+            StudentNumber.CustomizableEdges = customizableEdges13;
             StudentNumber.DefaultText = "";
             StudentNumber.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             StudentNumber.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -513,7 +488,7 @@
             StudentNumber.Name = "StudentNumber";
             StudentNumber.PlaceholderText = "";
             StudentNumber.SelectedText = "";
-            StudentNumber.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            StudentNumber.ShadowDecoration.CustomizableEdges = customizableEdges14;
             StudentNumber.Size = new Size(230, 37);
             StudentNumber.TabIndex = 34;
             StudentNumber.TextChanged += ClientID_TextChanged;
@@ -665,7 +640,7 @@
             ActivateRole.BorderRadius = 4;
             ActivateRole.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             ActivateRole.BorderThickness = 2;
-            ActivateRole.CustomizableEdges = customizableEdges17;
+            ActivateRole.CustomizableEdges = customizableEdges15;
             ActivateRole.DefaultText = "";
             ActivateRole.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             ActivateRole.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -679,7 +654,7 @@
             ActivateRole.Name = "ActivateRole";
             ActivateRole.PlaceholderText = "";
             ActivateRole.SelectedText = "";
-            ActivateRole.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            ActivateRole.ShadowDecoration.CustomizableEdges = customizableEdges16;
             ActivateRole.Size = new Size(211, 37);
             ActivateRole.TabIndex = 66;
             // 
@@ -699,7 +674,7 @@
             ActivateClientID.BorderRadius = 4;
             ActivateClientID.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             ActivateClientID.BorderThickness = 2;
-            ActivateClientID.CustomizableEdges = customizableEdges19;
+            ActivateClientID.CustomizableEdges = customizableEdges17;
             ActivateClientID.DefaultText = "";
             ActivateClientID.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             ActivateClientID.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -713,7 +688,7 @@
             ActivateClientID.Name = "ActivateClientID";
             ActivateClientID.PlaceholderText = "";
             ActivateClientID.SelectedText = "";
-            ActivateClientID.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            ActivateClientID.ShadowDecoration.CustomizableEdges = customizableEdges18;
             ActivateClientID.Size = new Size(211, 37);
             ActivateClientID.TabIndex = 66;
             ActivateClientID.TextChanged += ActivateClientID_TextChanged;
@@ -745,7 +720,7 @@
             // 
             btnActivateAccount.BorderRadius = 18;
             btnActivateAccount.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
-            btnActivateAccount.CustomizableEdges = customizableEdges21;
+            btnActivateAccount.CustomizableEdges = customizableEdges19;
             btnActivateAccount.DisabledState.BorderColor = Color.DarkGray;
             btnActivateAccount.DisabledState.CustomBorderColor = Color.DarkGray;
             btnActivateAccount.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -755,7 +730,7 @@
             btnActivateAccount.ForeColor = Color.Black;
             btnActivateAccount.Location = new Point(129, 253);
             btnActivateAccount.Name = "btnActivateAccount";
-            btnActivateAccount.ShadowDecoration.CustomizableEdges = customizableEdges22;
+            btnActivateAccount.ShadowDecoration.CustomizableEdges = customizableEdges20;
             btnActivateAccount.Size = new Size(157, 63);
             btnActivateAccount.TabIndex = 63;
             btnActivateAccount.Text = "Activate Account";
@@ -767,7 +742,7 @@
             ActivateName.BorderRadius = 4;
             ActivateName.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             ActivateName.BorderThickness = 2;
-            ActivateName.CustomizableEdges = customizableEdges23;
+            ActivateName.CustomizableEdges = customizableEdges21;
             ActivateName.DefaultText = "";
             ActivateName.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             ActivateName.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -781,7 +756,7 @@
             ActivateName.Name = "ActivateName";
             ActivateName.PlaceholderText = "";
             ActivateName.SelectedText = "";
-            ActivateName.ShadowDecoration.CustomizableEdges = customizableEdges24;
+            ActivateName.ShadowDecoration.CustomizableEdges = customizableEdges22;
             ActivateName.Size = new Size(211, 37);
             ActivateName.TabIndex = 48;
             // 
@@ -801,7 +776,7 @@
             txtPrintClientID.BorderRadius = 4;
             txtPrintClientID.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             txtPrintClientID.BorderThickness = 2;
-            txtPrintClientID.CustomizableEdges = customizableEdges25;
+            txtPrintClientID.CustomizableEdges = customizableEdges23;
             txtPrintClientID.DefaultText = "";
             txtPrintClientID.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtPrintClientID.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -815,7 +790,7 @@
             txtPrintClientID.Name = "txtPrintClientID";
             txtPrintClientID.PlaceholderText = "";
             txtPrintClientID.SelectedText = "";
-            txtPrintClientID.ShadowDecoration.CustomizableEdges = customizableEdges26;
+            txtPrintClientID.ShadowDecoration.CustomizableEdges = customizableEdges24;
             txtPrintClientID.Size = new Size(211, 37);
             txtPrintClientID.TabIndex = 66;
             txtPrintClientID.TextChanged += txtPrintClientID_TextChanged;
@@ -891,7 +866,7 @@
             printDepartment.BorderRadius = 4;
             printDepartment.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             printDepartment.BorderThickness = 2;
-            printDepartment.CustomizableEdges = customizableEdges27;
+            printDepartment.CustomizableEdges = customizableEdges25;
             printDepartment.DefaultText = "";
             printDepartment.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             printDepartment.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -905,7 +880,7 @@
             printDepartment.Name = "printDepartment";
             printDepartment.PlaceholderText = "";
             printDepartment.SelectedText = "";
-            printDepartment.ShadowDecoration.CustomizableEdges = customizableEdges28;
+            printDepartment.ShadowDecoration.CustomizableEdges = customizableEdges26;
             printDepartment.Size = new Size(304, 37);
             printDepartment.TabIndex = 79;
             // 
@@ -925,7 +900,7 @@
             txtSearch.BorderRadius = 4;
             txtSearch.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             txtSearch.BorderThickness = 2;
-            txtSearch.CustomizableEdges = customizableEdges29;
+            txtSearch.CustomizableEdges = customizableEdges27;
             txtSearch.DefaultText = "";
             txtSearch.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtSearch.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -939,7 +914,7 @@
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Search Student Name/ClientID";
             txtSearch.SelectedText = "";
-            txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges30;
+            txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges28;
             txtSearch.Size = new Size(342, 37);
             txtSearch.TabIndex = 74;
             txtSearch.TextChanged += txtSearch_TextChanged;
@@ -948,7 +923,7 @@
             // 
             btnSave.BorderRadius = 18;
             btnSave.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
-            btnSave.CustomizableEdges = customizableEdges31;
+            btnSave.CustomizableEdges = customizableEdges29;
             btnSave.DisabledState.BorderColor = Color.DarkGray;
             btnSave.DisabledState.CustomBorderColor = Color.DarkGray;
             btnSave.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -958,7 +933,7 @@
             btnSave.ForeColor = Color.Black;
             btnSave.Location = new Point(886, 268);
             btnSave.Name = "btnSave";
-            btnSave.ShadowDecoration.CustomizableEdges = customizableEdges32;
+            btnSave.ShadowDecoration.CustomizableEdges = customizableEdges30;
             btnSave.Size = new Size(157, 63);
             btnSave.TabIndex = 76;
             btnSave.Text = "SAVE";
@@ -968,7 +943,7 @@
             // 
             btnEdit.BorderRadius = 18;
             btnEdit.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
-            btnEdit.CustomizableEdges = customizableEdges33;
+            btnEdit.CustomizableEdges = customizableEdges31;
             btnEdit.DisabledState.BorderColor = Color.DarkGray;
             btnEdit.DisabledState.CustomBorderColor = Color.DarkGray;
             btnEdit.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -978,7 +953,7 @@
             btnEdit.ForeColor = Color.Black;
             btnEdit.Location = new Point(706, 268);
             btnEdit.Name = "btnEdit";
-            btnEdit.ShadowDecoration.CustomizableEdges = customizableEdges34;
+            btnEdit.ShadowDecoration.CustomizableEdges = customizableEdges32;
             btnEdit.Size = new Size(157, 63);
             btnEdit.TabIndex = 75;
             btnEdit.Text = "EDIT";
@@ -990,7 +965,7 @@
             printClassSection.BorderRadius = 4;
             printClassSection.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             printClassSection.BorderThickness = 2;
-            printClassSection.CustomizableEdges = customizableEdges35;
+            printClassSection.CustomizableEdges = customizableEdges33;
             printClassSection.DefaultText = "";
             printClassSection.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             printClassSection.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1004,7 +979,7 @@
             printClassSection.Name = "printClassSection";
             printClassSection.PlaceholderText = "";
             printClassSection.SelectedText = "";
-            printClassSection.ShadowDecoration.CustomizableEdges = customizableEdges36;
+            printClassSection.ShadowDecoration.CustomizableEdges = customizableEdges34;
             printClassSection.Size = new Size(285, 37);
             printClassSection.TabIndex = 73;
             // 
@@ -1014,7 +989,7 @@
             txtPrintRole.BorderRadius = 4;
             txtPrintRole.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             txtPrintRole.BorderThickness = 2;
-            txtPrintRole.CustomizableEdges = customizableEdges37;
+            txtPrintRole.CustomizableEdges = customizableEdges35;
             txtPrintRole.DefaultText = "";
             txtPrintRole.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtPrintRole.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1028,7 +1003,7 @@
             txtPrintRole.Name = "txtPrintRole";
             txtPrintRole.PlaceholderText = "";
             txtPrintRole.SelectedText = "";
-            txtPrintRole.ShadowDecoration.CustomizableEdges = customizableEdges38;
+            txtPrintRole.ShadowDecoration.CustomizableEdges = customizableEdges36;
             txtPrintRole.Size = new Size(304, 37);
             txtPrintRole.TabIndex = 66;
             // 
@@ -1050,7 +1025,7 @@
             printEmail.BorderRadius = 4;
             printEmail.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             printEmail.BorderThickness = 2;
-            printEmail.CustomizableEdges = customizableEdges39;
+            printEmail.CustomizableEdges = customizableEdges37;
             printEmail.DefaultText = "";
             printEmail.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             printEmail.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1064,7 +1039,7 @@
             printEmail.Name = "printEmail";
             printEmail.PlaceholderText = "";
             printEmail.SelectedText = "";
-            printEmail.ShadowDecoration.CustomizableEdges = customizableEdges40;
+            printEmail.ShadowDecoration.CustomizableEdges = customizableEdges38;
             printEmail.Size = new Size(285, 37);
             printEmail.TabIndex = 72;
             // 
@@ -1072,7 +1047,7 @@
             // 
             btnPrintBarcode.BorderRadius = 18;
             btnPrintBarcode.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
-            btnPrintBarcode.CustomizableEdges = customizableEdges41;
+            btnPrintBarcode.CustomizableEdges = customizableEdges39;
             btnPrintBarcode.DisabledState.BorderColor = Color.DarkGray;
             btnPrintBarcode.DisabledState.CustomBorderColor = Color.DarkGray;
             btnPrintBarcode.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -1082,7 +1057,7 @@
             btnPrintBarcode.ForeColor = Color.Black;
             btnPrintBarcode.Location = new Point(531, 272);
             btnPrintBarcode.Name = "btnPrintBarcode";
-            btnPrintBarcode.ShadowDecoration.CustomizableEdges = customizableEdges42;
+            btnPrintBarcode.ShadowDecoration.CustomizableEdges = customizableEdges40;
             btnPrintBarcode.Size = new Size(157, 63);
             btnPrintBarcode.TabIndex = 63;
             btnPrintBarcode.Text = "Print Barcode";
@@ -1125,7 +1100,7 @@
             printStudentID.BorderRadius = 4;
             printStudentID.BorderStyle = System.Drawing.Drawing2D.DashStyle.Custom;
             printStudentID.BorderThickness = 2;
-            printStudentID.CustomizableEdges = customizableEdges43;
+            printStudentID.CustomizableEdges = customizableEdges41;
             printStudentID.DefaultText = "";
             printStudentID.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             printStudentID.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -1139,7 +1114,7 @@
             printStudentID.Name = "printStudentID";
             printStudentID.PlaceholderText = "";
             printStudentID.SelectedText = "";
-            printStudentID.ShadowDecoration.CustomizableEdges = customizableEdges44;
+            printStudentID.ShadowDecoration.CustomizableEdges = customizableEdges42;
             printStudentID.Size = new Size(285, 37);
             printStudentID.TabIndex = 69;
             // 
@@ -1230,6 +1205,14 @@
             tabPage2.Text = "Manage User Account";
             tabPage2.UseVisualStyleBackColor = true;
             // 
+            // SectionSY
+            // 
+            SectionSY.FormattingEnabled = true;
+            SectionSY.Location = new Point(1017, 138);
+            SectionSY.Name = "SectionSY";
+            SectionSY.Size = new Size(230, 28);
+            SectionSY.TabIndex = 71;
+            // 
             // CreateAcc
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1279,7 +1262,6 @@
         private Label label3;
         private Components.ArthanButton arthanButton5;
         private Guna.UI2.WinForms.Guna2TextBox StudentNumber;
-        private Guna.UI2.WinForms.Guna2TextBox SectionSY;
         private Guna.UI2.WinForms.Guna2TextBox Email;
         private Guna.UI2.WinForms.Guna2TextBox heheName;
         private Krypton.Toolkit.KryptonDataGridView AddStudentAccDataGrid;
@@ -1328,5 +1310,6 @@
         private Label label24;
         private ComboBox Department;
         private Guna.UI2.WinForms.Guna2TextBox printDepartment;
+        private ComboBox SectionSY;
     }
 }
